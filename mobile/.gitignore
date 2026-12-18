@@ -1,0 +1,8 @@
+node_modules/
+android/
+dist/
+capacitor.config.json
+assets/icon.png
+assets/splash.png
+!assets/customer/
+!assets/admin/

@@ -1,0 +1,21 @@
+{
+  "name": "haqplus-mobile-apps",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "prepare:customer": "node scripts/prepare-app.mjs --variant=customer",
+    "prepare:admin": "node scripts/prepare-app.mjs --variant=admin"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.2.0",
+    "@capacitor/app": "^7.0.1",
+    "@capacitor/core": "^7.2.0",
+    "@capacitor/splash-screen": "^7.0.1",
+    "@capacitor/status-bar": "^7.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.2.0"
+  }
+}

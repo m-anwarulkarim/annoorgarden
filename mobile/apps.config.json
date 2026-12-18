@@ -1,0 +1,17 @@
+{
+  "siteUrl": "https://poshak-club.haqplus.workers.dev",
+  "customer": {
+    "appId": "com.haqplus.shop",
+    "appName": "Poshak Club",
+    "startPath": "/",
+    "backgroundColor": "#ffffff",
+    "themeColor": "#0f4c3a"
+  },
+  "admin": {
+    "appId": "com.haqplus.shop.admin",
+    "appName": "Poshak Club Admin",
+    "startPath": "/admin",
+    "backgroundColor": "#0f172a",
+    "themeColor": "#0f172a"
+  }
+}

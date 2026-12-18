@@ -1,0 +1,184 @@
+/* Self-hosted variable fonts — eliminates render-blocking Google Fonts CSS */
+@font-face {
+  font-family: 'Anek Bangla';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url('/fonts/anek-bangla-bengali-wght-normal.woff2') format('woff2');
+  unicode-range: U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1;
+}
+@font-face {
+  font-family: 'Anek Bangla';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url('/fonts/anek-bangla-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Anek Bangla';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url('/fonts/anek-bangla-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url('/fonts/outfit-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url('/fonts/outfit-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@import 'tailwindcss';
+
+@theme {
+	--font-sans: 'Anek Bangla', system-ui, -apple-system, sans-serif;
+	--font-bangla: 'Anek Bangla', system-ui, -apple-system, sans-serif;
+	--font-display: 'Outfit', 'Anek Bangla', system-ui, -apple-system, sans-serif;
+	--color-accent-purple: #8b5cf6;
+	--color-accent-cyan: #06b6d4;
+	--color-accent-amber: #f59e0b;
+	--color-surface-dark: #090a0f;
+	--color-surface-card: rgba(18, 20, 29, 0.75);
+	--color-surface-border: rgba(255, 255, 255, 0.08);
+}
+
+:root {
+	font-family: 'Anek Bangla', system-ui, -apple-system, sans-serif;
+	color-scheme: light;
+}
+
+html, body {
+	background-color: #f8fafc;
+	color: #0f172a;
+	min-height: 100%;
+	font-family: 'Anek Bangla', system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4, .font-heading {
+	font-family: var(--font-display);
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+	background: rgba(16, 18, 28, 0.7);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+	border-color: rgba(139, 92, 246, 0.3);
+	transform: translateY(-2px);
+	box-shadow: 0 12px 30px -10px rgba(139, 92, 246, 0.2);
+}
+
+/* Ambient glow backgrounds */
+.glow-purple {
+	background: radial-gradient(circle at center, rgba(139, 92, 246, 0.25) 0%, transparent 70%);
+}
+
+.glow-cyan {
+	background: radial-gradient(circle at center, rgba(6, 182, 212, 0.2) 0%, transparent 70%);
+}
+
+/* Custom scrollbar for customer-facing dark landing page */
+:root:not(.admin-theme) ::-webkit-scrollbar,
+body:not(:has(.admin-theme)) ::-webkit-scrollbar {
+	width: 8px;
+}
+:root:not(.admin-theme) ::-webkit-scrollbar-track,
+body:not(:has(.admin-theme)) ::-webkit-scrollbar-track {
+	background: #f1f5f9;
+}
+:root:not(.admin-theme) ::-webkit-scrollbar-thumb,
+body:not(:has(.admin-theme)) ::-webkit-scrollbar-thumb {
+	background: #cbd5e1;
+	border-radius: 9999px;
+}
+:root:not(.admin-theme) ::-webkit-scrollbar-thumb:hover,
+body:not(:has(.admin-theme)) ::-webkit-scrollbar-thumb:hover {
+	background: #94a3b8;
+}
+
+/* Light SaaS scrollbar for admin panel */
+.admin-theme {
+	color-scheme: light;
+}
+.admin-theme ::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+.admin-theme ::-webkit-scrollbar-track {
+	background: transparent;
+}
+.admin-theme ::-webkit-scrollbar-thumb {
+	background: #cbd5e1;
+	border-radius: 9999px;
+}
+.admin-theme ::-webkit-scrollbar-thumb:hover {
+	background: #94a3b8;
+}
+
+/* Invisible scrollbar utility */
+.no-scrollbar {
+	-ms-overflow-style: none !important;
+	scrollbar-width: none !important;
+}
+.no-scrollbar::-webkit-scrollbar {
+	display: none !important;
+	width: 0 !important;
+	height: 0 !important;
+	background: transparent !important;
+}
+
+/* Enforce sticky positioning for admin layout header & sidebar */
+.sticky {
+	position: sticky !important;
+}
+.top-0 {
+	top: 0 !important;
+}
+
+/* Sidebar positioning: fixed drawer on mobile, sticky sidebar on desktop */
+@media (max-width: 767px) {
+	aside.admin-sidebar {
+		position: fixed !important;
+		top: 0 !important;
+		bottom: 0 !important;
+		left: 0 !important;
+		height: 100vh !important;
+		z-index: 50 !important;
+	}
+}
+
+@media (min-width: 768px) {
+	aside.admin-sidebar {
+		position: sticky !important;
+		top: 0 !important;
+		height: 100vh !important;
+		z-index: 30 !important;
+	}
+}
+
+
+
