@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Plus, Trash2, Palette, Ruler, X } from 'lucide-svelte';
+	import { Plus, Trash2, Palette, Ruler, X, RefreshCw, AlertTriangle } from 'lucide-svelte';
+	import { toast } from 'svelte-sonner';
 	import { Switch } from '#lib/components/ui';
 	import type { ProductVariant } from '../../../_data';
 
@@ -166,6 +167,22 @@
 	function removeVariantRow(index: number) {
 		variants = variants.filter((_, i) => i !== index);
 	}
+
+	const mismatchedPriceCount = $derived(
+		defaultPrice > 0
+			? variants.filter((v) => Number(v.price ?? 0) !== Number(defaultPrice)).length
+			: 0
+	);
+
+	function applyBasePriceToAll() {
+		const target = Number(defaultPrice) || 0;
+		if (target <= 0) {
+			toast.error('আগে উপরের Sales Price (মূল দাম) বসান।');
+			return;
+		}
+		variants = variants.map((v) => ({ ...v, price: target }));
+		toast.success(`সব ভ্যারিয়েন্টে মূল দাম ৳${target.toLocaleString('en-BD')} বসানো হয়েছে।`);
+	}
 </script>
 
 <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 md:p-6 space-y-5">
@@ -309,6 +326,42 @@
 
 	<!-- Generated Variant Matrix Table -->
 	{#if variants.length > 0}
+		{#if mismatchedPriceCount > 0}
+			<div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+				<div class="flex items-start gap-2.5 text-xs text-amber-900">
+					<AlertTriangle class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+					<div>
+						<div class="font-bold">সতর্কতা: {mismatchedPriceCount}টি ভ্যারিয়েন্টের দাম মূল Sales Price (৳{Number(defaultPrice).toLocaleString('en-BD')}) এর সাথে মিলছে না!</div>
+						<div class="text-[11px] text-amber-800/90 mt-0.5">
+							অর্ডারের সময় ভ্যারিয়েন্টের নিজস্ব দাম চার্জ হয়। সবগুলোতে নতুন দাম বসাতে ডানের বাটনে ক্লিক করে সেভ করুন।
+						</div>
+					</div>
+				</div>
+				<button
+					type="button"
+					onclick={applyBasePriceToAll}
+					class="h-8 px-3 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors"
+				>
+					<RefreshCw class="w-3.5 h-3.5" />
+					সবগুলোতে ৳{Number(defaultPrice).toLocaleString('en-BD')} বসান
+				</button>
+			</div>
+		{/if}
+
+		<div class="flex items-center justify-between gap-2">
+			<span class="text-xs font-bold text-slate-600">মোট ভ্যারিয়েন্ট: {variants.length}টি</span>
+			{#if defaultPrice > 0}
+				<button
+					type="button"
+					onclick={applyBasePriceToAll}
+					class="h-7 px-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-bold text-slate-700 inline-flex items-center gap-1 cursor-pointer transition-colors"
+				>
+					<RefreshCw class="w-3 h-3 text-[#5845eb]" />
+					মূল দাম (৳{Number(defaultPrice).toLocaleString('en-BD')}) সব ভ্যারিয়েন্টে বসান
+				</button>
+			{/if}
+		</div>
+
 		<div class="overflow-x-auto rounded-xl border border-slate-200">
 			<table class="w-full text-xs text-left">
 				<thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
